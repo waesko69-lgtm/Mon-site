@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PATK | Discord</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Arial, sans-serif; background: #080a12; color: white; min-height: 100vh; overflow-x: hidden; }
+body::before { content: ""; position: fixed; inset: 0; background: radial-gradient(circle at 20% 20%, #174c8a55, transparent 40%), radial-gradient(circle at 80% 80%, #692e9c44, transparent 45%); z-index: -1; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 25px 8%; }
+.logo { font-size: 24px; font-weight: 900; letter-spacing: 4px; }
+.logo span { color: #65d8ff; }
+.badge { padding: 9px 15px; border: 1px solid #ffffff20; border-radius: 30px; color: #b8c5d8; }
+main { display: flex; justify-content: center; align-items: center; min-height: 80vh; padding: 30px 20px; }
+.hero { text-align: center; max-width: 850px; animation: apparition 1s ease; }
+.tag { display: inline-block; color: #a5eaff; border: 1px solid #65d8ff45; background: #65d8ff0c; border-radius: 30px; padding: 10px 15px; margin-bottom: 25px; }
+h1 { font-size: clamp(80px, 17vw, 150px); font-weight: 900; letter-spacing: -5px; background: linear-gradient(110deg, white, #65d8ff, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.subtitle { color: #aeb8ca; font-size: 18px; line-height: 1.8; margin: 20px auto; max-width: 600px; }
+.buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; margin-top: 30px; }
+.btn { text-decoration: none; padding: 16px 25px; border-radius: 12px; font-weight: bold; transition: 0.3s; }
+.btn:hover { transform: translateY(-4px); }
+.join { color: #080a12; background: linear-gradient(100deg, #65d8ff, #a78bfa); box-shadow: 0 0 25px #65d8ff30; }
+.discover { color: white; background: #ffffff08; border: 1px solid #ffffff25; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 60px; }
+.card { padding: 25px 15px; border: 1px solid #ffffff15; border-radius: 16px; background: #ffffff08; transition: 0.3s; }
+.card:hover { transform: translateY(-5px); border-color: #65d8ff60; }
+.icon { font-size: 35px; margin-bottom: 15px; }
+.card h2 { margin-bottom: 10px; font-size: 18px; }
+.card p { color: #9ba8bd; line-height: 1.6; font-size: 14px; }
+footer { text-align: center; padding: 25px; color: #657187; border-top: 1px solid #ffffff10; }
+@keyframes apparition { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 600px) { header { padding: 20px; } .cards { grid-template-columns: 1fr; margin-top: 40px; } h1 { letter-spacing: -2px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">P<span>A</span>TK</div>
+  <div class="badge">Discord Community</div>
+</header>
+<main>
+<section class="hero">
+  <div class="tag">✦ BIENVENUE CHEZ PATK ✦</div>
+  <h1>PATK</h1>
+  <p class="subtitle">Bienvenue sur PATK ! Rejoins notre communauté Discord, rencontre de nouvelles personnes, partage tes passions et profite d'une bonne ambiance.</p>
+  <div class="buttons">
+    <a class="btn join" href="https://discord.gg/patk" target="_blank">REJOINDRE PATK ↗</a>
+    <a class="btn discover" href="#community">DÉCOUVRIR</a>
+  </div>
+  <div class="cards" id="community">
+    <div class="card"><div class="icon">💬</div><h2>Communauté</h2><p>Discute, rencontre de nouveaux membres et partage tes idées.</p></div>
+    <div class="card"><div class="icon">🎮</div><h2>Gaming</h2><p>Partage tes jeux préférés, tes expériences et tes moments.</p></div>
+    <div class="card"><div class="icon">⚡</div><h2>Bonne ambiance</h2><p>Rejoins une communauté et profite de bons moments avec nous.</p></div>
+  </div>
+</section>
+</main>
+<footer>© 2026 PATK — Tous droits réservés</footer>
+</body>
+</html>
