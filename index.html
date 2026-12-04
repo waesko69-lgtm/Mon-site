@@ -1,119 +1,94 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PATK — Communauté française</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>patk – Serveur Discord communautaire et shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;color:#fff;background:#81786c;min-height:100vh}
-.background{position:fixed;inset:0;z-index:-2;background:linear-gradient(rgba(25,22,18,.48),rgba(25,22,18,.65)),url("https://files.catbox.moe/odboka.jpeg") center 43%/cover no-repeat;filter:saturate(.75)}
-header{padding:28px 8%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:27px;font-weight:bold;letter-spacing:5px;text-shadow:0 0 15px white}
-nav a{color:white;text-decoration:none;margin-left:25px;font-size:14px}
-.hero{min-height:65vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:50px 20px}
-.symbol{font-size:65px;text-shadow:0 0 25px white;margin-bottom:20px}
-.hero h1{font-size:clamp(45px,9vw,85px);letter-spacing:12px;text-shadow:0 0 20px rgba(255,255,255,.6)}
-.hero p{margin-top:20px;max-width:550px;line-height:1.8;color:#eee8df}
-.join{display:inline-block;margin-top:30px;padding:16px 35px;background:#eee8df;color:#39332c;border-radius:30px;text-decoration:none;font-weight:bold;transition:.3s}
-.join:hover{background:white;box-shadow:0 0 25px white;transform:translateY(-3px)}
-section{padding:60px 8%;text-align:center}
-section h2{font-size:32px;margin-bottom:35px;letter-spacing:3px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;max-width:1000px;margin:auto}
-.card{padding:35px 20px;border:1px solid rgba(255,255,255,.35);background:rgba(35,30,25,.45);backdrop-filter:blur(12px);border-radius:18px}
-.card h3{margin-bottom:15px}
-.card p{color:#e2d9ce;line-height:1.7}
-footer{padding:30px;text-align:center;color:#e2d9ce}
-
-/* Fenêtre de vérification inspirée des CAPTCHA minimalistes */
-#captcha{position:fixed;inset:0;z-index:10;display:flex;justify-content:center;align-items:center;padding:20px;background:linear-gradient(rgba(20,18,15,.65),rgba(20,18,15,.75)),url("https://files.catbox.moe/odboka.jpeg") center/cover}
-.captcha-box{width:100%;max-width:370px;padding:22px 24px;background:#fff;color:#252525;border:1px solid #e5e5e5;border-radius:5px;box-shadow:0 8px 35px rgba(0,0,0,.25);font-family:Arial,sans-serif}
-.captcha-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.checkline{display:flex;align-items:center;gap:13px;font-size:15px;color:#222;cursor:pointer;min-height:48px;flex:1}
-.checkline input{appearance:none;-webkit-appearance:none;width:28px;height:28px;border:2px solid #999;border-radius:2px;background:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
-.checkline input:checked{border-color:#16834a}
-.checkline input:checked:after{content:"✓";font-size:23px;font-weight:bold;color:#16834a}
-.captcha-brand{text-align:center;color:#666;font-size:10px;line-height:1.5;min-width:76px}
-.captcha-brand strong{display:block;font-size:18px;letter-spacing:-.5px;color:#444}
-.captcha-status{font-size:12px;color:#666;margin-top:15px;border-top:1px solid #eee;padding-top:12px;min-height:28px}
-.spinner{display:inline-block;width:16px;height:16px;border:2px solid #ddd;border-top-color:#555;border-radius:50%;vertical-align:middle;margin-right:8px;animation:spin .7s linear infinite}
+:root{
+  --bg:#e8e4da;--surface:#f4f1ea;--text:#2b2822;--muted:#665f52;--line:#cdc7b9;
+  --accent:#3d5fc4;--accent-text:#ffffff;--pink:#7f9fee;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#3a372f;--surface:#47433a;--text:#f3f6ff;--muted:#c2bcad;--line:#5c574b;
+    --accent:#eef3ff;--accent-text:#2b2822;--pink:#8fb0ff;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#3a372f;--surface:#47433a;--text:#f3f6ff;--muted:#c2bcad;--line:#5c574b;
+  --accent:#eef3ff;--accent-text:#2b2822;--pink:#8fb0ff;color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.05rem/1.6 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:60rem;margin:0 auto;padding:0 1.25rem}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-text);font:800 1.1rem "Bricolage Grotesque",sans-serif;
+  padding:.95rem 1.8rem;border-radius:999px;text-decoration:none;transition:transform .15s;box-shadow:0 0 26px color-mix(in srgb,var(--pink) 60%,transparent)}
+.btn:hover{transform:scale(1.04)}
+.btn:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.hero{display:grid;gap:2rem;align-items:center;padding:4rem 0 3rem}
+@media(min-width:760px){.hero{grid-template-columns:1.4fr 1fr;padding:6rem 0 4rem}}
+.hero h1{font-size:clamp(4.5rem,18vw,9rem);font-weight:800;letter-spacing:-.04em}
+.hero p{max-width:32rem;color:var(--muted);font-size:1.2rem;margin:1.2rem 0 1.8rem}
+.avatar{justify-self:center;width:min(15rem,60vw);aspect-ratio:1;border-radius:50%;padding:.9rem;
+  background:conic-gradient(from 200deg,var(--pink),#ffffff,var(--accent),var(--pink));box-shadow:0 0 70px color-mix(in srgb,var(--pink) 55%,transparent);animation:spin 14s linear infinite}
+.avatar span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--bg);
+  font:800 4.5rem "Bricolage Grotesque",sans-serif;animation:spin 14s linear infinite reverse}
 @keyframes spin{to{transform:rotate(360deg)}}
-.captcha-foot{font-size:10px;color:#888;text-align:right;margin-top:8px}
+@media(prefers-reduced-motion:reduce){.avatar,.avatar span{animation:none}}
+h2{font-size:clamp(2rem,6vw,3rem);font-weight:800;letter-spacing:-.02em;margin-bottom:1.5rem}
+section{padding:2.5rem 0}
+.shop{border-top:1px solid var(--line)}
+.shop li{display:grid;gap:.3rem 2rem;padding:1.5rem 0;border-bottom:1px solid var(--line);list-style:none}
+@media(min-width:680px){.shop li{grid-template-columns:16rem 1fr}}
+.shop ul{margin:0;padding:0}
+.shop h3{font-size:1.6rem;font-weight:800}
+.shop p{margin:0;color:var(--muted)}
+.community{background:var(--surface);border:1px solid var(--line);border-radius:1.5rem;padding:2rem 1.5rem}
+.community p{max-width:38rem;margin:0 0 1rem}
+.final{text-align:center;padding:4rem 0 3rem}
+.final h2{margin-bottom:1.5rem}
+footer{text-align:center;color:var(--muted);font-size:.9rem;padding-bottom:2rem}
 </style>
 </head>
 <body>
-<div class="background"></div>
-
-<div id="captcha" role="dialog" aria-modal="true" aria-label="Vérification de sécurité">
-  <div class="captcha-box">
-    <div class="captcha-row">
-      <label class="checkline">
-        <input id="human-check" type="checkbox" onchange="verifyHuman()">
-        <span>Je suis un humain</span>
-      </label>
-      <div class="captcha-brand">
-        <strong>◉ PATK</strong>
-        Vérification de sécurité
-      </div>
+<main class="wrap">
+  <header class="hero">
+    <div>
+      <h1>patk</h1>
+      <p>Un serveur Discord avant tout fait pour se retrouver, discuter et passer du bon temps ensemble. Et si tu veux t’équiper, le shop est là.</p>
+      <a class="btn" href="https://discord.gg/patk" target="_blank" rel="noopener noreferrer">Rejoindre le serveur</a>
     </div>
-    <div class="captcha-status" id="captcha-status">Coche la case pour continuer.</div>
-    <div class="captcha-foot">Confidentialité · Conditions</div>
-  </div>
-</div>
+    <div class="avatar" aria-hidden="true"><span>p</span></div>
+  </header>
 
-<header>
-  <div class="logo">PATK</div>
-  <nav><a href="#about">Communauté</a><a href="#shop">Shop</a></nav>
-</header>
-
-<main>
-  <div class="hero">
-    <div class="symbol">✥</div>
-    <h1>PATK</h1>
-    <p>Bienvenue dans une communauté Discord française. Rejoins-nous pour découvrir une ambiance conviviale, des événements et des avantages exclusifs.</p>
-    <a class="join" href="https://discord.gg/patk" target="_blank" rel="noopener noreferrer">REJOINDRE LE SERVEUR</a>
-  </div>
-
-  <section id="about">
-    <h2>NOTRE COMMUNAUTÉ</h2>
-    <div class="cards">
-      <div class="card"><h3>Communauté</h3><p>Rencontre de nouveaux membres et discute dans une ambiance française.</p></div>
-      <div class="card"><h3>Giveaways</h3><p>Participe à nos événements et concours pour tenter de gagner du Nitro.</p></div>
-      <div class="card"><h3>Événements</h3><p>Des animations et des activités organisées pour les membres.</p></div>
-    </div>
+  <section class="community">
+    <h2>Une vraie communauté</h2>
+    <p>Chez patk, on vient pour l’ambiance. Des salons pour discuter, des membres actifs, et une équipe qui répond.</p>
+    <p>Tu peux traîner sans rien acheter : le shop est un plus, pas une obligation.</p>
   </section>
 
-  <section id="shop">
-    <h2>NOTRE SHOP</h2>
-    <div class="cards">
-      <div class="card"><h3>Nitro</h3><p>Découvre nos offres et informations sur le Nitro.</p></div>
-      <div class="card"><h3>Décorations</h3><p>Découvre les décorations et personnalisations Discord.</p></div>
-      <div class="card"><h3>Boosts</h3><p>Retrouve les informations sur les boosts de serveur.</p></div>
-    </div>
+  <section class="shop">
+    <h2>Le shop</h2>
+    <ul>
+      <li><h3>Nitro</h3><p>Profite de Discord Nitro : emojis partout, meilleure qualité de partage d’écran, envois de fichiers plus lourds.</p></li>
+      <li><h3>Boost de serveur</h3><p>Fais monter ton propre serveur en niveau : plus d’emplacements d’emojis, meilleur son et avantages débloqués.</p></li>
+      <li><h3>Décorations Discord</h3><p>Personnalise ton avatar avec des cadres animés et des effets de profil pour te démarquer.</p></li>
+    </ul>
+    <p style="margin-top:1.2rem;color:var(--muted)">Les tarifs et les commandes se font directement sur le serveur.</p>
   </section>
 
-  <div class="hero">
-    <h2>ON T'ATTEND CHEZ PATK</h2>
-    <a class="join" href="https://discord.gg/patk" target="_blank" rel="noopener noreferrer">REJOINDRE PATK</a>
-  </div>
+  <section class="final">
+    <h2>Prêt à nous rejoindre ?</h2>
+    <a class="btn" href="https://discord.gg/patk" target="_blank" rel="noopener noreferrer">Rejoindre le serveur</a>
+  </section>
 </main>
-
-<footer>© 2026 PATK — Communauté française</footer>
-
-<script>
-function verifyHuman(){
-  const checkbox=document.getElementById("human-check");
-  const status=document.getElementById("captcha-status");
-  if(!checkbox.checked)return;
-  checkbox.disabled=true;
-  status.innerHTML='<span class="spinner"></span>Vérification en cours…';
-  window.setTimeout(()=>{
-    status.textContent="Vérification terminée. Bienvenue !";
-    window.setTimeout(()=>{
-      document.getElementById("captcha").style.display="none";
-    },450);
-  },1100);
-}
-</script>
+<footer>© patk – discord.gg/patk</footer>
 </body>
 </html>
